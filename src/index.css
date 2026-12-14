@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0b1220;
+  --color-surface: #111a2d;
+  --color-surface2: #18233c;
+  --color-line: #24314f;
+  --color-brand: #123a8f;
+  --color-brand-light: #4a7bea;
+  --color-accent: #ff5a1f;
+  --color-accent-soft: #ff8a5c;
+  --color-muted: #8d9ab8;
+  --color-ok: #34d399;
+  --font-display: 'Russo One', system-ui, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: var(--color-bg);
+    color: #eef2fb;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* iOS не зумит поле при фокусе */
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl bg-surface border border-line/70 p-4;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-semibold transition active:scale-[0.97] disabled:opacity-40 disabled:active:scale-100;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-[#1a4bb0];
+}
+@utility btn-accent {
+  @apply btn bg-accent text-white shadow-lg shadow-accent/20 hover:bg-[#ff6d38];
+}
+@utility btn-ghost {
+  @apply btn bg-surface2 text-white hover:bg-line;
+}
+@utility btn-danger {
+  @apply btn bg-red-600/90 text-white;
+}
+@utility icon-btn {
+  @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface2 text-white transition active:scale-95 disabled:opacity-30;
+}
+@utility input {
+  @apply min-h-12 w-full rounded-xl border border-line bg-bg px-3 text-white placeholder:text-muted/60 focus:border-brand-light focus:outline-none;
+}
+@utility label {
+  @apply mb-1 block text-sm text-muted;
+}
+@utility chip {
+  @apply inline-flex min-h-12 items-center justify-center rounded-xl border border-line bg-surface2 px-3 text-sm font-semibold transition active:scale-95;
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.px-safe {
+  padding-left: max(env(safe-area-inset-left), 16px);
+  padding-right: max(env(safe-area-inset-right), 16px);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.anim-in {
+  animation: fade-up 0.28s ease-out both;
+}
+.anim-sheet {
+  animation: sheet-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.anim-pop {
+  animation: pop 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* скрыть стрелки у number-полей */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
